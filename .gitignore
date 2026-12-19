@@ -22,3 +22,4 @@ scripts/cad/boom-lattice.FCStd
 
 !writeup/latex/build/.gitignore
 !writeup/latex/resources/z_candidates/.gitignore
+!docs/resources/readme/.gitignore

@@ -1,3 +1,188 @@
+
+# Fast & Frictionless X - Keine Zeit für Statik
+W-Seminararbeit im Leitfach Physik (Q12/13, 2025/26) im Rahmen von
+"Physik von Helden und Superhelden" zum Thema physikalische Analyse der ["Saving the Vatican"-Szene aus Fast X (2023)](https://youtu.be/Ze6sSVVhb0k?t=329)
+
+<br />
+Eine komprimierte Version der Arbeit liegt im Stammverzeichnis:
+
+**[Mit dem nativen Browser-Renderer ansehen](https://raw.githubusercontent.com/grn-x/sc-analysis/refs/heads/main/compressed.pdf)** &emsp;&emsp; [Oder über den GitHub PDF-Renderer aufrufen](https://github.com/grn-x/sc-analysis/blob/main/compressed.pdf)
+
+<br />
+
+Eine wilde exemplarische Zusammenstellung an Arbeitsmaterial gibt es auf der GitHub-Pages gehosteten Seite im [`docs` Verzeichnis](https://grn-x.github.io/sc-analysis/) dort gelangt man auch zur finalen **[Berechnungspipeline](https://grn-x.github.io/sc-analysis/results/)**
+
+Die W-Seminar-Präsentation liegt im Ordner darunter und wurde mit `RevealJS` gemacht:
+https://grn-x.github.io/sc-analysis/disputation/
+
+## [Inhalt](https://raw.githubusercontent.com/grn-x/sc-analysis/refs/heads/main/compressed.pdf#%5B%7B%22num%22%3A12%2C%22gen%22%3A0%7D%2C%7B%22name%22%3A%22XYZ%22%7D%2C85.039%2C408.18%2Cnull%5D)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/resources/readme/chapter00_dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/resources/readme/chapter00_light.svg">
+  <img align="right" width="300" padding="5px" alt="Sequenzen" src="docs/resources/readme/chapter00_light.svg">
+</picture>
+
+
+Die komplette Szene wird in mehrere physikalische Sequenzen zerlegt:
+
+
+<!--![Fast X Sequences](writeup\latex\resources\00_intro/sequences_blank_3x_nobg.png) -->
+
+
+In meiner Arbeit betrachte und modelliere ich 1-5.
+
+Um die rollende Bombe am Eintritt in das menschenreiche Zentrum des Vatikans zu hindern, wird Dom in seinem Sportwagen besonders kreativ:
+Er versucht die Kugel von der Brücke herunter ins Wasser abzulenken. Dafür steuert er sein Gefährt über eine provisorische Rampe aus Stahlrohren und fliegt gegen den Ausleger eines Baukrans. Dieser gerät daraufhin in Rotation, das tonnenschwere Gewicht stößt auf der anderen Seite gegen die Kugel und lenkt sie ins Wasser.
+
+<br clear="all">
+
+### [Sequenz 1](https://raw.githubusercontent.com/grn-x/sc-analysis/refs/heads/main/compressed.pdf#%5B%7B%22num%22%3A15%2C%22gen%22%3A0%7D%2C%7B%22name%22%3A%22XYZ%22%7D%2C85.039%2C360.915%2Cnull%5D) 
+---
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/resources/readme/chapter01_dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/resources/readme/chapter01_light.svg">
+  <img align="left" width="300" hspace="20" vspace="5" alt="Sequenzen" src="docs/resources/readme/chapter01_light.svg">
+</picture>
+Modelliert wird zuerst der Sprung von der Rampe gegen den Kranausleger strikt 2-dimensional, in Sequenz 1 in XY-Draufsicht. 
+Aus gewählten bzw. dem Film abgeschätzten Eingangsparametern wird neben einem Intervall erfolgreicher Auffahrtwinkel auch noch der Einschlagradius und eine Komponente der Flugdauer bestimmt.
+
+<br clear="all">
+
+## [Sequenz 2](https://raw.githubusercontent.com/grn-x/sc-analysis/refs/heads/main/compressed.pdf#%5B%7B%22num%22%3A20%2C%22gen%22%3A0%7D%2C%7B%22name%22%3A%22XYZ%22%7D%2C85.039%2C767.127%2Cnull%5D)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/resources/readme/chapter02_dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/resources/readme/chapter02_light.svg">
+  <img align="right" width="300" hspace="20" vspace="5" alt="Sequenzen" src="docs/resources/readme/chapter02_light.svg">
+</picture>
+In Sequenz 2 betrachten wir die fehlende XZ-Komponente der eigentlich 3-dimensionalen Flugkurve. Jetzt also in Seitenansicht.
+
+Um die, wenn auch nicht ganz realistische, filmische Realität bestmöglich abzubilden reicht für die Flugparabel nicht nur der bekannte unbeschleunigte Ausdruck des schiefen Wurfs. Vielmehr soll hier zusätzlich eine, wie in der Szene dargestellte, mögliche Beschleunigung in der Luft durch Doms Lachgastriebwerk, oder eine Dezeleration, ebenfalls in der Luft, durch Strömungswiderstände. 
+<div align="left" style="float: left; width: 340px; margin: 5px 20px 10px 0;">
+
+  <img width="300" alt="Closed back-lit" src="scripts/cfd/base_model/_renders/render-closed-back-lit.png">
+
+  <img width="300" alt="Opened front" src="scripts/cfd/base_model/_renders/render-opened-front-high.png">
+
+  <img width="300" alt="Opened streamline" src="scripts/cfd/openFoamCase/renders/opened-streamline-side-transparent.png">
+
+  <img width="300" alt="Closed streamline" src="scripts/cfd/openFoamCase/renders/closed-streamline-front-transparent.png">
+</div>
+<!-- <br clear="right"> -->
+Nicht zu vergessen ist dass für eine Kollisionsvorhersage eine Funktion y(x) benötigt wird, dafür muss die aufgestellte x(t) Funktion jeweils aufgelöst, umgekehrt und in y(t) eingesetzt werden. 
+
+
+Unter Berücksichtigung dieser Faktoren werden die Bewegungsansätze zu Differentialgleichungen und die Lösungswege sowie die resultierenden Formeln nehmen an Komplexität zu. 
+
+
+#### CFD
+
+
+Den minimale aerodynamischen Verlustzustand erreicht das Auto in geschlossener Konfiguration, die maximal mögliche Abbrembsung wird vermutlich in vollkommen offenem Zustand erreicht.  
+
+Für diese beiden Maximalzustände wurde das Auto modelliert und in 2 OpenFoam Cases simuliert. In der Pipeline später wird zwischen diesen beiden Werten linear interpoliert um einen realistischen Entscheidungsspielraum beim Thema Abbremsung und Strömungswiderstandswerten zu ermöglichen. 
+
+
+Die verlinkten Ordner enthalten weitere Resultate aus [Blender](https://github.com/grn-x/sc-analysis/tree/main/scripts/cfd/base_model/_renders) und [ParaView](https://github.com/grn-x/sc-analysis/tree/main/scripts/cfd/openFoamCase/renders)
+
+<!-- Achtung! Bild nicht aus docs readme ressourcen ordner gezogen!
+<img align="left" width="300" hspace="20" vspace="5" alt="Sequenzen" src="scripts\cfd\openFoamCase\renders/opened-inlet-Streamlines-transparent-back.png">  -->
+
+<br clear="all">
+
+## [Sequenz 3](https://raw.githubusercontent.com/grn-x/sc-analysis/refs/heads/main/compressed.pdf#%5B%7B%22num%22%3A41%2C%22gen%22%3A0%7D%2C%7B%22name%22%3A%22XYZ%22%7D%2C85.039%2C641.216%2Cnull%5D)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/resources/readme/chapter03_dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/resources/readme/chapter03_light.svg">
+  <img align="right" width="300" hspace="20" vspace="5" alt="Sequenzen" src="docs/resources/readme/chapter03_light.svg">
+</picture>
+Für die Berechnung der Drehgeschwindigkeit des Kran-Auslegers nach der Kollision werden alle Trägheitsmomente auf einen Punkt äquivalenter Masse reduziert. Der Stoß zwischen Auto und Massepunkt wird nach dem teilelastischen Modell berechnet. Daraus lässt sich die Drehgeschwindigkeit bestimmen. 
+
+
+<!-- Achtung! Bild nicht aus docs readme ressourcen ordner gezogen! -->
+<img align="left" width="300" hspace="20" vspace="5" alt="Sequenzen" src="writeup/latex/resources/seq4/03-fem-screenshot.png" >
+
+Zusätzlich habe ich den Kranauslegers in FreeCAD nachmodelliert und mittels CalculiX analysiert. Eine Interpretation befindet sich in der [Arbeit](https://raw.githubusercontent.com/grn-x/sc-analysis/refs/heads/main/compressed.pdf#%5B%7B%22num%22%3A53%2C%22gen%22%3A0%7D%2C%7B%22name%22%3A%22XYZ%22%7D%2C85.039%2C710.059%2Cnull%5D).
+
+<br clear="all">
+
+## [Sequenz 4](https://raw.githubusercontent.com/grn-x/sc-analysis/refs/heads/main/compressed.pdf#%5B%7B%22num%22%3A55%2C%22gen%22%3A0%7D%2C%7B%22name%22%3A%22XYZ%22%7D%2C85.039%2C555.791%2Cnull%5D)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/resources/readme/chapter04_dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/resources/readme/chapter04_light.svg">
+  <img align="left" width="400" hspace="20" vspace="5" alt="Sequenzen" src="docs/resources/readme/chapter04_light.svg">
+</picture>
+
+
+
+Nun muss ein kurzer Zwischenschritt eingelegt werden. 
+Die Rotation des Krans, wenn Sequenz 1 und 2 erfolgreich waren, haben wir nun. 
+Die Startposition sowie Geschwindigkeit der Kugel lässt sich ebenfalls aus dem Film abschätzen. Den Winkel zu erraten, jedoch, unter welchem die rollende Kugel sich über die Brücke bewegen muss um das Gegengewicht des simultan rotierenden Kranes zu treffen ist beinahe unmöglich. 
+Wir greifen Dom daher unter die Arme und parametrisieren diesen Wert gar nicht erst. 
+
+Stattdessen berechnen wir den Kugelwinkel selbst, wir sorgen dafür dass sich Kugel und Krangewicht, sofern physikalisch möglich, immer automatisch treffen und die Kugel im bestmöglichen Winkel über die Brücke rollt. 
+
+Dieses Unterfangen gestaltet sich schwieriger als gedacht. 
+
+Wir beschreiben das Geschehen aus der Draufsicht, der einfachkeithalber muss auch zuerst das Bezugssystem transfomiert werden. Es wird um den Kugelursprung gekippt sodass dieser und der Kranmittelpunkt auf einer Horizontalen liegen. 
+
+
+<img align="right" width="300" hspace="20" vspace="5" alt="Sequenzen" src="docs/resources/NumericApprox-Figure_4-original_system.png" >
+<img align="right" width="300" hspace="20" vspace="5" alt="Sequenzen" src="docs/resources/NumericApprox-Figure_1-root-visualized.png" >
+<img align="right" width="300" hspace="20" vspace="5" alt="Sequenzen" src="docs/resources/NumericApprox-Figure_3-angle_functions.png" >
+<img align="right" width="300" hspace="20" vspace="5" alt="Sequenzen" src="docs/resources/kugel_kran_animation.gif" >
+
+
+
+Anhand einiger Definitionen und Gegebenheiten können wir die Kugel durch eine Funktion der Strecke zum Kranumfang in Abhängigkeit vom Winkel beschreiben. Damit haben wir eine Metrik die nach mehreren Umformungen direkt mit der Ortsfunktion des Gewichts als Winkel in Abhängigkeit der Zeit verglichen werden kann. 
+
+
+
+Mathematisch ist das eine Gleichung die umgestellt zu einem Nullstellenproblem wird. 
+
+Und hier offenbart sich das nächste Hindernis: Trotz aller Anstrenungen ist die resultierende Funktion nicht analytisch lösbar, da sie keine geschlossene Form annehmen kann. Den Weg des Brute-Forcings habe ich bei der ursprünglichen Entscheidung diese Sequenz zu lösen aktiv vermieden und dennoch muss ich jetzt numerisch weitermachen.
+
+Da in einem Simulationsdurchlauf der fertigen Pipeline am Ende mehrere tausend Parameterkombinationen durchprobiert werden sollen, approximiere ich mit einem Newton-Raphson Hybridverfahren. 
+Nach gefundener Nullstelle und damit Gleichungslösung lässt sich der optimale Bahnwinkel berechnen und es kann zur letzten Sequenz fortgeschritten werden. 
+
+Die ursprünglichen Scripte wurden in Python geschrieben und sind [hier](https://github.com/grn-x/sc-analysis/tree/main/scripts/pythonProject) zu finden. Zwischenzeitlich habe ich sie für den finalen Web-Workflow zu JS geportet: 
+https://grn-x.github.io/sc-analysis/NumApproxRenderer.html
+
+
+
+
+<br clear="all">
+
+## [Sequenz 5](https://raw.githubusercontent.com/grn-x/sc-analysis/refs/heads/main/compressed.pdf#%5B%7B%22num%22%3A72%2C%22gen%22%3A0%7D%2C%7B%22name%22%3A%22XYZ%22%7D%2C85.039%2C394.446%2Cnull%5D)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/resources/readme/chapter05_dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/resources/readme/chapter05_light.svg">
+  <img align="left" width="300" hspace="20" vspace="5" alt="Sequenzen" src="docs/resources/readme/chapter05_light.svg">
+</picture>
+
+In einem finalen Akt werden alle Parameter und alle Rechnungsergebnisse in der Kollision von Kugel und Kranballast zusammengeführt und in einem Vektorwinkelvergleich auf ein einziges Vorzeichen herunter destilliert das besagt ob die abgelenkte Kugelbombe nun auf Ihrer neuen Bahn ins Wasser fällt oder über die Brücke in den Vatikan rollt und Dom et al. versagen. 
+
+Dieses Werkzeug dient einer flächendeckenden Untersuchung: Anstatt einzelne Werte anzugeben werden Intervalle und Spannen definiert und Interpolationsschritte gegeben. 
+Anschließend wird jede Wertekombination ausgerechnet und auf diesem 3-dimensionalem Koordinatensystem aufgetragen. Die Position bzw alle Achsen stehen für die Eingangswerte. Die Farbe und Größe des Punktes verrät Auskunft über den Erfolg dieses speziellen Parametersatzes. 
+Mit 3 verfügbaren Achsen können auch nur 3 Eingangswerte in Intervalle überführt werden. Das sind alle Entscheidungen auf die Dom direkt Einfluss hat: 
+Die Anfangsgeschwindigkeit, der Rampenwinkel und ob (und wie stark!) das schicke Mobil des edlen Herrs während der Flugphase durch Modifikation des cW Wertes abbremst, konstant bleibt oder beschleunigt. 
+<img align="right" width="300" hspace="20" vspace="5" alt="Sequenzen" src="docs/resources/results-preview-aspect.png" >
+
+Für alle anderen Eingangsparameter müssen vorher feste Werte angegeben werden.
+
+An einer noch größer-dimensionalen Darstellung wäre ich sehr interessiert, leider fehlt mir die Fantasie wie soetwas leserlich umsetzbar wäre. Gerne melden :D 
+
+Die finale Pipeline ist unter folgendem Link verfügbar:
+https://grn-x.github.io/sc-analysis/results/
+
+
+
+
+
+
+<br clear="all">
+
+## Projektbaum
 <details>
 <summary>Erweitern für den aktuellen Projektbaum</summary>
 
@@ -1302,13 +1487,14 @@
 ```
 </details>
 
-# Bisherige Skizzen:
+
+### Bisherige Skizzen:
 <details>
 <summary>Veraltet</summary>
 
-## Tenet Ein- und Ausbruch
+### Tenet Ein- und Ausbruch
 ![Tenet](sketches/tenet/tenet_dark_bg.excalidraw.png)
-## Tenet Gebäude Analyse
+### Tenet Gebäude Analyse
 ![Tenet Buildings](rw-params/tenet/assets/compilation_tenet_dark_bg.excalidraw.png)
 ### Bildquellen
 [Markdown Datei](rw-params/tenet/assets/readme.md)
@@ -1318,14 +1504,13 @@
 
 ---
 
----
-# Gegenwärtiger Bearbeitungsgegenstand
+### Gegenwärtiger Bearbeitungsgegenstand
 
-## Fast X Saving Rome Sequenzübersicht
-![Fast X Sequences](sketches/fastX/sequences_3x_dark_bg.excalidraw.png)
+#### Fast X Saving Rome Sequenzübersicht
 
 
-## Fast X Kausalkette 
+
+#### Fast X Kausalkette 
 ![Fast X](sketches/fastX/fastX_dark_bg.excalidraw.png)
 
 

@@ -3,6 +3,11 @@ scripts/ps/frames/**
 writeup/latex/main.pdf
 writeup/latex/main.synctex.gz
 writeup/latex/texput.log
+writeup/latex/resources/anti-titelblatt.pdf
+writeup/latex/resources/titelblatt.pdf
+writeup/latex/resources/titelblatt-empty.pdf
+
+scripts/cad/boom-lattice_copy.FCStd
 
 docs/disputation/revealSamples.html
 scripts/cad/boom-lattice.FCStd

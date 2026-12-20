@@ -15,6 +15,12 @@ Eine wilde exemplarische Zusammenstellung an Arbeitsmaterial gibt es auf der Git
 Die W-Seminar-Präsentation liegt im Ordner darunter und wurde mit `RevealJS` gemacht:
 https://grn-x.github.io/sc-analysis/disputation/
 
+
+> [!NOTE]
+> Die Skizzen wurden ursprünglich im Light-Mode auf weißem Hintergrund gezeichnet. Die README richtet sich nach deinem System und importiert je nach dem unterschiedliche Varianten!
+
+
+
 ## [Inhalt](https://raw.githubusercontent.com/grn-x/sc-analysis/refs/heads/main/compressed.pdf#%5B%7B%22num%22%3A12%2C%22gen%22%3A0%7D%2C%7B%22name%22%3A%22XYZ%22%7D%2C85.039%2C408.18%2Cnull%5D)
 
 <picture>
@@ -37,13 +43,14 @@ Er versucht die Kugel von der Brücke herunter ins Wasser abzulenken. Dafür ste
 
 <br clear="all">
 
-### [Sequenz 1](https://raw.githubusercontent.com/grn-x/sc-analysis/refs/heads/main/compressed.pdf#%5B%7B%22num%22%3A15%2C%22gen%22%3A0%7D%2C%7B%22name%22%3A%22XYZ%22%7D%2C85.039%2C360.915%2Cnull%5D) 
----
+## [Sequenz 1](https://raw.githubusercontent.com/grn-x/sc-analysis/refs/heads/main/compressed.pdf#%5B%7B%22num%22%3A15%2C%22gen%22%3A0%7D%2C%7B%22name%22%3A%22XYZ%22%7D%2C85.039%2C360.915%2Cnull%5D) 
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/resources/readme/chapter01_dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="docs/resources/readme/chapter01_light.svg">
   <img align="left" width="300" hspace="20" vspace="5" alt="Sequenzen" src="docs/resources/readme/chapter01_light.svg">
 </picture>
+
 Modelliert wird zuerst der Sprung von der Rampe gegen den Kranausleger strikt 2-dimensional, in Sequenz 1 in XY-Draufsicht. 
 Aus gewählten bzw. dem Film abgeschätzten Eingangsparametern wird neben einem Intervall erfolgreicher Auffahrtwinkel auch noch der Einschlagradius und eine Komponente der Flugdauer bestimmt.
 
@@ -58,16 +65,12 @@ Aus gewählten bzw. dem Film abgeschätzten Eingangsparametern wird neben einem 
 In Sequenz 2 betrachten wir die fehlende XZ-Komponente der eigentlich 3-dimensionalen Flugkurve. Jetzt also in Seitenansicht.
 
 Um die, wenn auch nicht ganz realistische, filmische Realität bestmöglich abzubilden reicht für die Flugparabel nicht nur der bekannte unbeschleunigte Ausdruck des schiefen Wurfs. Vielmehr soll hier zusätzlich eine, wie in der Szene dargestellte, mögliche Beschleunigung in der Luft durch Doms Lachgastriebwerk, oder eine Dezeleration, ebenfalls in der Luft, durch Strömungswiderstände. 
-<div align="left" style="float: left; width: 340px; margin: 5px 20px 10px 0;">
-
-  <img width="300" alt="Closed back-lit" src="scripts/cfd/base_model/_renders/render-closed-back-lit.png">
-
-  <img width="300" alt="Opened front" src="scripts/cfd/base_model/_renders/render-opened-front-high.png">
-
-  <img width="300" alt="Opened streamline" src="scripts/cfd/openFoamCase/renders/opened-streamline-side-transparent.png">
-
-  <img width="300" alt="Closed streamline" src="scripts/cfd/openFoamCase/renders/closed-streamline-front-transparent.png">
-</div>
+<table align="left">
+  <tr><td><img width="300" alt="Closed back-lit" src="scripts/cfd/base_model/_renders/render-closed-back-lit.png"></td></tr>
+  <tr><td><img width="300" alt="Opened front" src="scripts/cfd/base_model/_renders/render-opened-front-high.png"></td></tr>
+  <tr><td><img width="300" alt="Opened streamline" src="scripts/cfd/openFoamCase/renders/opened-streamline-side-transparent.png"></td></tr>
+  <tr><td><img width="300" alt="Closed streamline" src="scripts/cfd/openFoamCase/renders/closed-streamline-front-transparent.png"></td></tr>
+</table>
 <!-- <br clear="right"> -->
 Nicht zu vergessen ist dass für eine Kollisionsvorhersage eine Funktion y(x) benötigt wird, dafür muss die aufgestellte x(t) Funktion jeweils aufgelöst, umgekehrt und in y(t) eingesetzt werden. 
 
@@ -124,13 +127,14 @@ Stattdessen berechnen wir den Kugelwinkel selbst, wir sorgen dafür dass sich Ku
 
 Dieses Unterfangen gestaltet sich schwieriger als gedacht. 
 
+<table align="right">
+  <tr><td><img width="300" alt="Originalsystem" src="docs/resources/NumericApprox-Figure_4-original_system.png"></td></tr>
+  <tr><td><img width="300" alt="Nullstelle visualisiert" src="docs/resources/NumericApprox-Figure_1-root-visualized.png"></td></tr>
+  <tr><td><img width="300" alt="Winkelfunktionen" src="docs/resources/NumericApprox-Figure_3-angle_functions.png"></td></tr>
+  <tr><td><img width="300" alt="Kugel-Kran-Animation" src="docs/resources/kugel_kran_animation.gif"></td></tr>
+</table>
+
 Wir beschreiben das Geschehen aus der Draufsicht, der einfachkeithalber muss auch zuerst das Bezugssystem transfomiert werden. Es wird um den Kugelursprung gekippt sodass dieser und der Kranmittelpunkt auf einer Horizontalen liegen. 
-
-
-<img align="right" width="300" hspace="20" vspace="5" alt="Sequenzen" src="docs/resources/NumericApprox-Figure_4-original_system.png" >
-<img align="right" width="300" hspace="20" vspace="5" alt="Sequenzen" src="docs/resources/NumericApprox-Figure_1-root-visualized.png" >
-<img align="right" width="300" hspace="20" vspace="5" alt="Sequenzen" src="docs/resources/NumericApprox-Figure_3-angle_functions.png" >
-<img align="right" width="300" hspace="20" vspace="5" alt="Sequenzen" src="docs/resources/kugel_kran_animation.gif" >
 
 
 
@@ -1487,34 +1491,3 @@ https://grn-x.github.io/sc-analysis/results/
 ```
 </details>
 
-
-### Bisherige Skizzen:
-<details>
-<summary>Veraltet</summary>
-
-### Tenet Ein- und Ausbruch
-![Tenet](sketches/tenet/tenet_dark_bg.excalidraw.png)
-### Tenet Gebäude Analyse
-![Tenet Buildings](rw-params/tenet/assets/compilation_tenet_dark_bg.excalidraw.png)
-### Bildquellen
-[Markdown Datei](rw-params/tenet/assets/readme.md)
-### Kennziffern
-[Attribute wichtiger Objekte](rw-params/tenet/datapoints_tenet.json)
-</details>
-
----
-
-### Gegenwärtiger Bearbeitungsgegenstand
-
-#### Fast X Saving Rome Sequenzübersicht
-
-
-
-#### Fast X Kausalkette 
-![Fast X](sketches/fastX/fastX_dark_bg.excalidraw.png)
-
-
-<!-- TODO insert geometry descriptions once finished -->
-
-### Literaturquellen
-[Provisorische Liste einiger in der Recherche verwendeter Quellen](rw-params/fastX/exported_links_13-5-2025_15-42-34.html) <!--TODO needs updating -->
